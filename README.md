@@ -38,8 +38,8 @@ R2에서는 파일을 지우거나 같은 이름으로 덮어쓰면 이전 파�
 aws configure --profile trash          # 발급받은 키 입력, region은 auto
 aws configure set endpoint_url https://trash.muz-e.com/s3 --profile trash
 
-aws s3 cp a.txt s3://<버킷>/a.txt --profile trash
-aws s3 rm s3://<버킷>/a.txt --profile trash
+aws s3 cp index.html s3://muze-parkjunhee/index.html --profile trash
+aws s3 rm s3://muze-parkjunhee/index.html --profile trash
 ```
 
 `rm`으로 지운 파일과 덮어써진 파일은 휴지통에 들어갑니다. 휴지통 조회와 복구는 웹에서만 합니다. 큰 파일을 다룰 때는 `--cli-read-timeout 600`을 붙이는 것이 좋습니다.
