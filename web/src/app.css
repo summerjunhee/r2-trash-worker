@@ -1,0 +1,345 @@
+:root {
+	color-scheme: light dark;
+
+	--font-ui: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+		'Malgun Gothic', 'Noto Sans KR', sans-serif;
+	/* 고정폭 서체에는 한글이 없어서 대체 서체를 직접 지정해 크기를 맞춘다 */
+	--font-mono: 'JetBrains Mono Variable', 'Pretendard Variable', Pretendard, ui-monospace, SFMono-Regular,
+		Menlo, Consolas, 'Apple SD Gothic Neo', 'Malgun Gothic', monospace;
+
+	/* 면은 색 차이로 나누고 선은 거의 쓰지 않는다 */
+	--bg: light-dark(oklch(97.6% 0.005 250), oklch(17% 0.014 255));
+	--rail: light-dark(oklch(95.2% 0.007 250), oklch(14.5% 0.014 255));
+	--surface: light-dark(oklch(99.3% 0.003 250), oklch(21% 0.016 255));
+	--surface-2: light-dark(oklch(96.2% 0.006 250), oklch(25% 0.018 255));
+	--surface-3: light-dark(oklch(93.4% 0.008 250), oklch(29.5% 0.02 255));
+	--line: light-dark(oklch(91% 0.008 250), oklch(30% 0.018 255));
+
+	--text: light-dark(oklch(25% 0.02 255), oklch(94% 0.008 250));
+	--text-2: light-dark(oklch(44% 0.02 255), oklch(77% 0.014 250));
+	--text-3: light-dark(oklch(50% 0.018 255), oklch(68% 0.014 250));
+
+	/* 청록은 누를 수 있는 것에만 쓴다 */
+	--accent: light-dark(oklch(50% 0.112 200), oklch(77% 0.12 195));
+	--on-accent: light-dark(oklch(98.5% 0.005 200), oklch(20% 0.03 200));
+	--accent-soft: light-dark(oklch(94.5% 0.03 200), oklch(29% 0.05 200));
+	--accent-ink: light-dark(oklch(40% 0.1 200), oklch(85% 0.1 195));
+
+	--warn-soft: light-dark(oklch(94.5% 0.05 85), oklch(30% 0.05 80));
+	--warn-ink: light-dark(oklch(41% 0.1 65), oklch(86% 0.11 85));
+
+	--danger: light-dark(oklch(50% 0.17 25), oklch(72% 0.15 25));
+	--on-danger: light-dark(oklch(98.5% 0.005 25), oklch(20% 0.03 25));
+	--danger-soft: light-dark(oklch(95% 0.03 25), oklch(30% 0.06 25));
+	--danger-ink: light-dark(oklch(44% 0.15 25), oklch(85% 0.09 25));
+
+	--shadow-ink: light-dark(oklch(30% 0.03 255 / 0.1), oklch(0% 0 0 / 0.45));
+	--shadow: 0 1px 2px var(--shadow-ink), 0 10px 28px -12px var(--shadow-ink);
+
+	--radius-panel: 14px;
+	--radius-control: 10px;
+	--radius-pill: 999px;
+
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--rail-width: 15.5rem;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scrollbar-color: var(--surface-3) transparent;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 400 0.9375rem/1.6 var(--font-ui);
+	letter-spacing: -0.01em;
+	word-break: keep-all;
+	overflow-wrap: break-word;
+	-webkit-font-smoothing: antialiased;
+	caret-color: var(--accent);
+}
+
+::selection {
+	background: var(--accent-soft);
+	color: var(--text);
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1 {
+	font-size: 1.5rem;
+	line-height: 1.3;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.mono {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* 버튼 */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.5rem;
+	padding: 0 0.95rem;
+	border: 0;
+	border-radius: var(--radius-control);
+	background: transparent;
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 160ms var(--ease),
+		color 160ms var(--ease),
+		transform 160ms var(--ease);
+}
+
+.btn:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.btn-primary {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+	background: color-mix(in oklch, var(--accent) 88%, var(--text));
+}
+
+/* 목록 안의 반복 동작용. 진한 .btn-primary 는 화면당 하나의 주 행동에만 쓴다 */
+.btn-tonal {
+	background: var(--accent-soft);
+	color: var(--accent-ink);
+}
+
+.btn-tonal:hover:not(:disabled) {
+	background: color-mix(in oklch, var(--accent-soft) 82%, var(--accent));
+}
+
+.btn-soft {
+	background: var(--surface-2);
+	color: var(--text);
+}
+
+.btn-soft:hover:not(:disabled) {
+	background: var(--surface-3);
+}
+
+.btn-quiet {
+	color: var(--text-2);
+}
+
+.btn-quiet:hover:not(:disabled) {
+	background: var(--surface-3);
+	color: var(--text);
+}
+
+/* 위험한 동작은 평소엔 조용하게 두고, 가까이 갈 때만 붉은 기운을 준다 */
+.btn-danger-quiet {
+	color: var(--text-2);
+}
+
+.btn-danger-quiet:hover:not(:disabled),
+.btn-danger-quiet:focus-visible {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.btn-danger {
+	background: var(--danger);
+	color: var(--on-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+	background: color-mix(in oklch, var(--danger) 88%, var(--text));
+}
+
+.btn-icon {
+	width: 2.5rem;
+	padding: 0;
+}
+
+@media (pointer: coarse) {
+	.btn {
+		min-height: 2.75rem;
+	}
+
+	.btn-icon {
+		width: 2.75rem;
+	}
+}
+
+/* 상태 배지는 점 대신 글자로 */
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.1rem 0.6rem;
+	border-radius: var(--radius-pill);
+	background: var(--surface-3);
+	color: var(--text-2);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.pill-accent {
+	background: var(--accent-soft);
+	color: var(--accent-ink);
+}
+
+.pill-warn {
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.pill-danger {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+/* 입력 */
+.field {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.5rem;
+	padding: 0 0.75rem;
+	border-radius: var(--radius-control);
+	background: var(--surface-2);
+	color: var(--text-2);
+	transition: background-color 160ms var(--ease);
+}
+
+.field:hover {
+	background: var(--surface-3);
+}
+
+.field:focus-within {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.field input,
+.field select {
+	flex: 1;
+	min-width: 0;
+	min-height: 2.5rem;
+	border: 0;
+	background: transparent;
+	color: var(--text);
+	outline: 0;
+}
+
+.field select {
+	cursor: pointer;
+}
+
+.field input::placeholder {
+	color: var(--text-3);
+}
+
+@media (pointer: coarse) {
+	.field,
+	.field input,
+	.field select {
+		min-height: 2.75rem;
+	}
+}
+
+.panel {
+	background: var(--surface);
+	border-radius: var(--radius-panel);
+	box-shadow: var(--shadow);
+}
+
+.skeleton {
+	border-radius: var(--radius-control);
+	background: var(--surface-3);
+	animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 0.55;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

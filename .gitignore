@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars
+HANDOFF.md
+.impeccable/
+PRODUCT.md
+DESIGN.md
+web/README.md
+web/.vscode/
+/README.md

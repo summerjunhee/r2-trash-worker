@@ -1,0 +1,28 @@
+{
+  // 로컬 개발과 시험 전용. 로컬 시뮬레이터에는 S3 주소가 없어서 R2 바인딩 모드를 쓴다.
+  // 배포는 바인딩 없이 S3 모드로 하므로 wrangler.jsonc 를 쓴다.
+  "name": "r2-trash",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "files" },
+    { "binding": "PARKJUNHEE", "bucket_name": "parkjunhee" },
+    { "binding": "TRASH", "bucket_name": "r2-trash-bin" }
+  ],
+  "d1_databases": [{ "binding": "DB", "database_name": "r2-trash-db" }],
+  "workflows": [{ "name": "r2-trash-purge", "binding": "PURGE", "class_name": "PurgeWorkflow" }],
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "r2-trash-jobs" }],
+    "consumers": [{ "queue": "r2-trash-jobs", "max_batch_size": 1, "max_batch_timeout": 1, "max_retries": 10 }]
+  },
+  "assets": {
+    "directory": "./web/build",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s3", "/s3/*"]
+  },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "RETENTION_SECONDS": "259200",
+    "WARN_SECONDS": "86400"
+  }
+}

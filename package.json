@@ -1,0 +1,22 @@
+{
+  "name": "r2-trash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev -c wrangler.dev.jsonc",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "db:local": "wrangler d1 migrations apply r2-trash-db --local -c wrangler.dev.jsonc",
+    "build:web": "pnpm --dir web build",
+    "dev:web": "pnpm --dir web dev",
+    "setup:lifecycle": "wrangler r2 bucket lifecycle add r2-trash-junhee-gongmo orphan-backstop --expire-days 10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261123.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.166.0"
+  },
+  "dependencies": {
+    "aws4fetch": "^1.0.20"
+  }
+}

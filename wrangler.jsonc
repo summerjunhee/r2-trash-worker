@@ -1,0 +1,33 @@
+{
+  // 배포용. R2 바인딩 없이 S3 API 로 모든 버킷을 다룬다(버킷 수에 제한이 없다).
+  // 시크릿으로 넣을 것: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (wrangler secret put <이름>)
+  // 로컬 개발과 시험은 wrangler.dev.jsonc(바인딩 모드)를 쓴다.
+  "name": "junheegongmojeon-r2-trash-workers",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "trash.muz-e.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "junheegongmojeon-r2-trash-db", "database_id": "7e8becc8-7360-4ca2-be05-794c78a806b9" }],
+  "workflows": [{ "name": "junheegongmojeon-r2-trash-workflow", "binding": "PURGE", "class_name": "PurgeWorkflow" }],
+  // 폴더 삭제, 여러 개 복구, 영구 삭제를 화면과 상관없이 처리한다
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "junheegongmojeon-r2-trash-jobs" }],
+    "consumers": [{ "queue": "junheegongmojeon-r2-trash-jobs", "max_batch_size": 1, "max_batch_timeout": 1, "max_retries": 10, "max_concurrency": 5 }]
+  },
+  "assets": {
+    "directory": "./web/build",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s3", "/s3/*"]
+  },
+  // DeleteObjects 1000건은 키당 하위 요청이 7회쯤이라 기본 한도에 근접한다
+  "limits": { "cpu_ms": 120000, "subrequests": 50000 },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "TRASH_BUCKET": "r2-trash-junhee-gongmo",
+    // 보관 기간과 만료 예고 시점(초). 반드시 숫자만 적는다.
+    // RETENTION_SECONDS 를 비워 두거나 WARN_SECONDS 에 숫자가 아닌 값을 넣으면 지운 파일이 바로 영구 삭제된다.
+    "RETENTION_SECONDS": "259200",
+    "WARN_SECONDS": "86400"
+  }
+}
