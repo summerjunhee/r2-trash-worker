@@ -130,11 +130,13 @@ Worker 하나가 웹 화면, 관리 API(`/api`), S3 호환 게이트웨이(`/s3`
 * 보관 기간이 3일이라 금요일에 지운 파일은 월요일에 이미 없을 수 있습니다.
 * 로그인 시도 횟수를 제한하지 않습니다. `ADMIN_TOKEN`은 긴 무작위 값을 써야 합니다.
 
-## 로컬에서 실행하기
+## 실행 방법 (로컬)
 
-Node.js와 pnpm이 필요합니다. 게이트웨이까지 확인하려면 모의 S3 서버를 함께 띄웁니다. 실제 R2 계정은 없어도 됩니다.
+Node.js 22.17 이상과 pnpm이 필요합니다. 게이트웨이까지 확인하려면 모의 S3 서버를 함께 띄웁니다. 실제 R2 계정은 없어도 됩니다.
 
 ```bash
+git clone https://github.com/summerjunhee/r2-trash-worker.git
+cd r2-trash-worker
 pnpm install && pnpm --dir web install
 pnpm run db:local
 pnpm run build:web
@@ -183,6 +185,37 @@ pnpm run setup:lifecycle    # package.json의 버킷 이름도 함께 수정
 ```
 
 `GATEWAY_KEY_SECRET`을 바꾸면 발급한 접근 키를 모두 다시 발급해야 합니다. 보관 기간은 `RETENTION_SECONDS`, "곧 삭제" 표시 시점은 `WARN_SECONDS`로 정하며 숫자만 넣어야 합니다. 보관 기간을 10일 이상으로 늘리면 수명주기 규칙도 함께 늘려야 합니다.
+
+## 사용한 오픈소스와 외부 코드
+
+직접 설치해 사용하는 패키지입니다. 버전은 lock 파일 기준이고, 간접 의존 패키지는 `pnpm-lock.yaml`, `web/pnpm-lock.yaml`에 있습니다.
+
+### 실행 코드에 포함되는 것
+
+|이름|버전|용도|라이선스|출처|
+|-|-|-|-|-|
+|aws4fetch|1.0.20|S3 API 요청 서명|MIT|https://github.com/mhart/aws4fetch|
+|Svelte|5.59.1|웹 화면|MIT|https://github.com/sveltejs/svelte|
+|SvelteKit|3.4.0|웹 화면 라우팅, 빌드|MIT|https://github.com/sveltejs/kit|
+|phosphor-svelte|3.1.1|아이콘|MIT|https://github.com/haruaki07/phosphor-svelte|
+|Pretendard|1.3.9|본문 글꼴|OFL-1.1|https://github.com/orioncactus/pretendard|
+|JetBrains Mono (Fontsource)|5.3.0|고정폭 글꼴|OFL-1.1|https://github.com/fontsource/font-files|
+
+### 개발과 빌드에만 쓰는 것
+
+|이름|버전|라이선스|출처|
+|-|-|-|-|
+|Wrangler|4.166.0|MIT 또는 Apache-2.0|https://github.com/cloudflare/workers-sdk|
+|@cloudflare/workers-types|5.20261123.1|MIT 또는 Apache-2.0|https://github.com/cloudflare/workerd|
+|TypeScript|7.0.2(Worker), 6.0.3(웹)|Apache-2.0|https://github.com/microsoft/TypeScript|
+|Vite|8.3.8|MIT|https://github.com/vitejs/vite|
+|@sveltejs/vite-plugin-svelte|7.3.1|MIT|https://github.com/sveltejs/vite-plugin-svelte|
+|@sveltejs/adapter-static, adapter-auto|4.0.1, 8.0.1|MIT|https://github.com/sveltejs/kit|
+|svelte-check|4.7.8|MIT|https://github.com/sveltejs/language-tools|
+
+### 외부에서 가져온 파일
+
+- `web/src/lib/assets/favicon.svg`: SvelteKit 기본 템플릿에 들어 있는 Svelte 로고입니다.
 
 ## 폴더 구성
 
